@@ -1,9 +1,9 @@
 /* ============================================================
    LITTLE SMP REBORN - EDIT THIS FILE TO CHANGE THE WEBSITE
-   Save the file, then upload it again (or save it on GitHub).
+   Save the file (on GitHub: click "Commit changes").
    - Rules: change the lines under "rules"
    - Lands: add or delete a line under "lands"
-   - Countries, IP, version, Discord link: all near the top
+   - IP, version, Discord link: all near the top
    Keep the quotes "" and commas , exactly as they are.
    ============================================================ */
 const SITE = {
@@ -19,8 +19,8 @@ const SITE = {
     { title: "Friendly community", text: "Small player count, active members and a welcoming chat." },
     { title: "Build together", text: "Team projects, community builds and seasonal events." }
   ],
-  // Add, remove or change countries here. "flag" can be any emoji. "players" is optional.
-  countries: [
+  // LANDS: add or delete a line when a land is created or disbanded. "flag" can be any emoji.
+  lands: [
     { flag: "🏰", name: "Alicilia" },
     { flag: "⛰️", name: "Antirelan" },
     { flag: "🛡️", name: "The Bastion" }
@@ -30,10 +30,6 @@ const SITE = {
     "Once you are whitelisted, open Minecraft and pick <b>Multiplayer</b>.",
     "Choose <b>Add Server</b> and paste the server IP.",
     "Click <b>Join Server</b> and say hi in chat."
-  ],
-  // LANDS: add or delete a line when a land is created or disbanded.
-  // Format: { name: "Land name", leader: "Leader name", country: "Country (optional)", note: "Short note (optional)" },
-  lands: [
   ],
   // Rules change often: edit, add or remove lines here. Each rule is [title, optional details].
   rules: [

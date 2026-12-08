@@ -154,7 +154,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 <header class="bar" aria-label="Quick navigation">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,2 32,10 17,18 2,10" fill="#38b6ff"/><polygon points="2,10 17,18 17,32 2,24" fill="#1b8fe0"/><polygon points="32,10 17,18 17,32 32,24" fill="#0a2f57"/></svg><span data-bind="name">Little SMP Reborn</span></a>
-    <ul><li><a href="#about">About</a></li><li><a href="#players">Countries</a></li><li><a href="#lands">Lands</a></li><li><a href="#join">How to join</a></li><li><a href="#rules">Rules</a></li></ul>
+    <ul><li><a href="#about">About</a></li><li><a href="#players">Lands</a></li><li><a href="#join">How to join</a></li><li><a href="#rules">Rules</a></li></ul>
   </div>
 </header>
 <header class="hero">
@@ -166,7 +166,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
       </a>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#players">Countries</a></li><li><a href="#lands">Lands</a></li>
+        <li><a href="#players">Lands</a></li>
         <li><a href="#join">How to join</a></li>
         <li><a href="#rules">Rules</a></li>
       </ul>
@@ -196,29 +196,21 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 
   <section id="players" class="band">
     <div class="wrap">
-      <h2>Our countries</h2>
-      <p class="lead">These are the countries you will find on the SMP.</p>
+      <h2>Our lands</h2>
+      <p class="lead">These are the lands you will find on the SMP.</p>
       <ul class="countries" id="countries"></ul>
       <p class="total" id="total"></p>
     </div>
   </section>
 
-  <section id="lands">
-    <div class="wrap">
-      <h2>Lands</h2>
-      <p class="lead">Every land on the SMP and who leads it.</p>
-      <div class="features" id="lands-list"></div>
-    </div>
-  </section>
-
-  <section id="join" class="band">
+  <section id="join">
     <div class="wrap">
       <h2>How to join</h2>
       <ol class="steps" id="steps"></ol>
       <a class="dc dc-solid" href="#">Join the Discord</a>
     </div>
   </section>
-  <section id="rules">
+  <section id="rules" class="band">
     <div class="wrap">
       <h2>Rules</h2>
       <p class="lead">Rules change often. Staff announce every change in the Discord, so keep an eye on it.</p>
@@ -243,12 +235,12 @@ $('ver').textContent = SITE.version;
 document.querySelectorAll('.dc').forEach(a => { if (SITE.discord) a.href = SITE.discord; else a.hidden = true; });
 $('about-text').textContent = SITE.about;
 $('features').innerHTML = SITE.features.map(f => `<div class="feat"><h3>${f.title}</h3><p>${f.text}</p></div>`).join('');
-$('countries').innerHTML = SITE.countries.map(c => `<li><span class="flag" aria-hidden="true">${c.flag}</span>${c.name}${c.players ? `<span class="n">${c.players}</span>` : ''}</li>`).join('');
-if (SITE.countries.every(c => c.players)) {
-  $('total').textContent = `${SITE.countries.reduce((s, c) => s + c.players, 0)} players across ${SITE.countries.length} countries`;
+const LANDS = SITE.lands && SITE.lands.length ? SITE.lands : (LANDS || []);
+$('countries').innerHTML = LANDS.map(c => `<li><span class="flag" aria-hidden="true">${c.flag}</span>${c.name}${c.players ? `<span class="n">${c.players}</span>` : ''}</li>`).join('');
+if (LANDS.every(c => c.players)) {
+  $('total').textContent = `${LANDS.reduce((s, c) => s + c.players, 0)} players across ${LANDS.length} lands`;
 }
 $('steps').innerHTML = SITE.steps.map(s => `<li>${s}</li>`).join('');
-$('lands-list').innerHTML = SITE.lands.length ? SITE.lands.map(l => `<div class="feat"><h3>${l.name}</h3><p>${[l.leader && 'Led by ' + l.leader, l.country, l.note].filter(Boolean).join(' \u00b7 ')}</p></div>`).join('') : '<p class="lead">No lands listed yet. Check back soon.</p>';
 $('rules-list').innerHTML = SITE.rules.map(g => `<div class="rulecard"><h3>${g.title}</h3><ul>${g.items.map(r => `<li><b>${r[0]}</b>${r[1] || ''}</li>`).join('')}</ul></div>`).join('');
 $('foot').innerHTML = SITE.discord ? `Join us on <a style="color:#7fd0ff" href="${SITE.discord}">Discord</a>. Not affiliated with Mojang or Microsoft.` : 'Not affiliated with Mojang or Microsoft.';
 
